@@ -1,6 +1,6 @@
 import sqlite3
 
-conn = sqlite3.connect("teste.db")   
+conn = sqlite3.connect("mangas.db")  
 cur = conn.cursor()                  
 
 status = ["lendo", "completo", "pausado"]

@@ -1,23 +1,39 @@
 # Gerenciador de Leitura de Mangás
 
-Programa de terminal feito em Python para acompanhar a leitura de mangás. Os dados ficam salvos em um arquivo JSON, então nada se perde quando o programa é fechado.
+Programa de terminal em Python para acompanhar a leitura de mangás, com os dados salvos em um banco SQLite.
+
 
 ## Funcionalidades
 
-1. **Adicionar mangá:** cadastra título, volume atual, volume total e status de leitura.
-2. **Listar mangás:** mostra todos os mangás cadastrados e quantos volumes faltam para terminar cada um.
-3. **Remover mangá:** apaga um mangá escolhendo pelo número na lista.
-4. **Sair:** encerra o programa, com tudo já salvo.
+- Cadastrar mangá (título, volumes e status)
+- Ver todos os mangás cadastrados
+- Atualizar o volume atual
+- Apagar mangá, com confirmação
 
-Todas as entradas são validadas, então o programa não quebra se o usuário digitar algo errado.
+As entradas são validadas: letras no lugar de número são recusadas, e o volume atual não pode passar do total.
 
+## Como rodar
 
-## Próximas versões
+```
+python main.py
+```
 
-Este é só o começo. O projeto vai continuar sendo atualizado conforme eu avanço nos estudos:
+Precisa só do Python 3. O banco `mangas.db` é criado sozinho na primeira execução.
 
-- Organizar o código usando classes (orientação a objetos)
-- Trocar o arquivo JSON por um banco de dados
-- Buscar os dados dos mangás automaticamente em uma API
-- Transformar em uma API com login
-- Colocar o sistema no ar
+## Decisões técnicas
+
+- **`?` no SQL em vez de f-string:** protege contra SQL injection e não quebra com títulos que têm aspas.
+- **Validação antes de gravar:** o banco nunca recebe dado incompleto ou impossível.
+- **Status fixo (lendo, completo, pausado):** evita que "lendo" e "Lendo" virem valores diferentes.
+- **Banco fora do GitHub:** o `.db` guarda dados, não código.
+
+## Evolução
+
+TXT → JSON → SQLite (atual). As versões antigas estão no histórico de commits.
+
+## Próximos passos
+
+- PostgreSQL
+- Buscar dados dos mangás em uma API pública
+- API com login
+- Colocar no ar
